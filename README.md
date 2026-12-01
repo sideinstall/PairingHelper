@@ -16,6 +16,10 @@ WSL2 doesn't work: its NAT hides it from the LAN.
 
 It prints a QR code (Swift Playgrounds shows it as a picture). Scan it with the iPhone's camera: Sideinstall Web opens and connects to the helper. Then go to Settings › Privacy & Security › Developer Mode › "Pair with Sideinstall Web" and type the code the page shows. Each run makes a new QR code.
 
+## Which site the QR code opens
+
+The copy of Sideinstall Web the helper came from, wherever that's published. In order: `--site URL`; `$SIW_SITE`, which a site's `helper.sh` sets to that site; on Windows, the page the exe was downloaded from (the browser writes it in the file's Zone.Identifier as ReferrerUrl; a download straight from GitHub doesn't count); then https://sideinstall.github.io/. A site's copy of `pair-helper.swift` has that site written in (its `// published-site` line), as does its `helper.sh` (`# published-site`): SideInstall's `scripts/publish-site.sh` fills them in.
+
 ## How the page reaches it
 
 - **WebRTC, from the QR code** (UDP 50891): straight over the LAN, no relay. The helper is an ICE-lite peer. Its offer (addresses, ICE ufrag and password, the SHA-256 of its DTLS certificate) is in the QR code as `rtc=<ufrag>.<password>.<fingerprint>`. The page builds the SDP from it, answers, and checks in; the answer never has to come back, because an ICE-lite peer only answers checks, and those are signed with its password. DTLS 1.2 runs with the helper as the server (ECDHE-ECDSA-AES128-GCM-SHA256), then SCTP with one pre-negotiated channel (id 0). [`src/rtc`](src/rtc) implements just that on RustCrypto; the Swift helper does the same with CryptoKit.

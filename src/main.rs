@@ -25,6 +25,7 @@ mod dns;
 mod net;
 mod qr;
 mod rtc;
+mod site;
 
 use std::io::{self, Read, Write};
 use std::net::{IpAddr, Ipv6Addr, Shutdown, TcpListener, TcpStream};
@@ -56,7 +57,7 @@ fn usage() -> ! {
          usage: pair-helper [--page-port 50891] [--device-port 50890] [--site URL]\n\n\
          --page-port     where the page connects (default 50891)\n\
          --device-port   where the iPhone connects (default 50890; 0 = any free port)\n\
-         --site          the page the QR code opens (default https://sideinstall.github.io/)"
+         --site          the page the QR code opens (default: $SIW_SITE, else on Windows the\n                         site the exe was downloaded from, else https://sideinstall.github.io/)"
     );
     std::process::exit(2)
 }
@@ -65,7 +66,7 @@ fn parse_args() -> Options {
     let mut o = Options {
         page_port: 50891,
         device_port: 50890,
-        site: "https://sideinstall.github.io/".into(),
+        site: site::default_site(),
     };
     let mut args = std::env::args().skip(1);
     while let Some(a) = args.next() {

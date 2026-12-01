@@ -1,7 +1,7 @@
 [package]
 name = "siw-pair-helper"
 description = "Sideinstall Web's pairing helper: announces the pairable host over mDNS and passes the iPhone's connection to the page"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/sideinstall/PairingHelper"
