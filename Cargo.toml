@@ -2,8 +2,9 @@
 name = "siw-pair-helper"
 description = "Sideinstall Web's pairing helper: announces the pairable host over mDNS and passes the iPhone's connection to the page"
 version = "0.1.0"
-edition.workspace = true
+edition = "2024"
 license = "MIT"
+repository = "https://github.com/sideinstall/PairingHelper"
 publish = false
 
 [[bin]]
@@ -39,3 +40,8 @@ windows-sys = { version = "0.61", features = [
   "Win32_Networking_WinSock",
   "Win32_System_Console",
 ] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
