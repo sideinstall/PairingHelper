@@ -1,4 +1,11 @@
-# PairingHelper
+# PairingHelper (retired)
+
+> **Retired on 2026-12-02.** Sideinstall Web no longer speaks this helper's link (`SIWH`): it pairs through a Wisp relay with generic listen and UDP operations instead. Use [WISPProxy](https://github.com/sideinstall/WISPProxy):
+>
+> - Windows, Linux, macOS: `wispproxy --pairing` (or double-click it on Windows). `curl -fsSL https://sideinstall.github.io/relay.sh | sh` downloads and runs it; the old `helper.sh` address now does the same. Builds: [WISPProxy releases](https://github.com/sideinstall/WISPProxy/releases/latest).
+> - iPad: the Swift relay, [`swift/wisp-relay.swift`](https://github.com/sideinstall/WISPProxy/tree/main/swift) in WISPProxy.
+>
+> In Sideinstall Web: Devices › Add an iPhone › Wireless Pair › Another Relay. What follows describes the helper as it was; its releases stay for reference.
 
 The LAN helper that lets [Sideinstall Web](https://github.com/sideinstall/SideInstall) pair with an iPhone from Safari.
 
